@@ -22,5 +22,7 @@ class Product(Base):
 
     product_type = relationship("ProductType", back_populates = "products")
 
+    stock = relationship("Stock", back_populates = "product", uselist = False)
+
     def __repr__(self):
         return f"<Product {self.name}"
