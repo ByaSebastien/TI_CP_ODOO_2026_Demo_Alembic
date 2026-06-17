@@ -1,4 +1,5 @@
-from sqlalchemy.orm import Session
+from sqlalchemy import select
+from sqlalchemy.orm import Session, joinedload
 from app.models.product import Product
 
 class ProductRepository : 
@@ -18,8 +19,15 @@ class ProductRepository :
         return product
     
     def read_by_id(self, id: int) -> Product:
-
-        return self.db.get(Product, id)
+        
+        # return self.db.get(Product, id)
+    
+        stmt = select(Product)\
+            .options(joinedload(Product.product_type), joinedload(Product.stock))\
+            .where(Product.id == id)
+        
+        return self.db.execute(stmt)\
+            .scalar_one_or_none()
 
     def read_all(self) -> list[Product]:
 

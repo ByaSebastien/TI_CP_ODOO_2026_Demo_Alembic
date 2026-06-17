@@ -20,9 +20,9 @@ class Product(Base):
 
     created_at = Column(DateTime, default = datetime.now)
 
-    product_type = relationship("ProductType", back_populates = "products")
+    product_type = relationship("ProductType", back_populates = "products", lazy='noload')
 
-    stock = relationship("Stock", back_populates = "product", uselist = False)
+    stock = relationship("Stock", back_populates = "product", uselist = False, lazy='noload')
 
     def __repr__(self):
         return f"<Product {self.name}"

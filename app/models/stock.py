@@ -21,7 +21,7 @@ class Stock(Base):
 
     # reorder_point = Column(Integer, nullable = False, default = 50, server_default = "50")
 
-    product = relationship("Product", back_populates = "stock", uselist = False)
+    product = relationship("Product", back_populates = "stock", uselist = False, lazy = 'noload')
 
     def __repr__(self):
         return f"<Stock product_id = {self.product_id}, qty = {self.quantity}>"

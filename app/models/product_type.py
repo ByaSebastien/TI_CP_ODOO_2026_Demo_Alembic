@@ -14,7 +14,7 @@ class ProductType(Base):
 
     description = Column(String(255))
 
-    products = relationship("Product", back_populates = "product_type")
+    products = relationship("Product", back_populates = "product_type", lazy = 'noload')
 
     def __repr__(self):
         return f"<ProductType {self.name}>"
